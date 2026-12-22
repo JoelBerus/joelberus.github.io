@@ -1,3 +1,4 @@
+import storefront from '../../assets/work/jals/storefront-desktop.webp';
 import mark from '../../assets/work/jals/mark.svg';
 import inbox from '../../assets/work/jals/inbox-desktop.webp';
 import admin from '../../assets/work/jals/admin-desktop.webp';
@@ -6,6 +7,7 @@ import library from '../../assets/work/jals/library-desktop.webp';
 import type { WorkCase } from './types';
 
 const l = (en: string, es: string) => ({ en, es });
+const storefrontAlt = l('Public storefront preview with a split hero and stationery categories, using fictional products.', 'Vista de la tienda pública con portada dividida y categorías de papelería, con productos ficticios.');
 const inboxAlt = l('Team inbox with a conversation list and a sample support inquiry.', 'Bandeja de atención con lista de conversaciones y una consulta de soporte de muestra.');
 const adminAlt = l('Desktop view of the JALS administration panel with tools for the team.', 'Vista de escritorio del panel de administración de JALS con herramientas del equipo.');
 const activityAlt = l('Mobile activity log: a filter and entries grouped by day, with sample records.', 'Actividad en móvil: un filtro y entradas agrupadas por día, con registros de muestra.');
@@ -36,8 +38,8 @@ export const jals: WorkCase = {
     { label: l('Status', 'Estado'), value: l('Completed project.', 'Proyecto terminado.') },
     { label: l('For', 'Para'), value: l('A retail business in Guayaquil, Ecuador.', 'Un comercio de Guayaquil, Ecuador.') },
   ],
-  links: [],
-  heroShots: [{ image: inbox, kind: 'wide', alt: inboxAlt }, { image: activity, kind: 'phone', alt: activityAlt }],
+  links: [{ label: l('View the storefront interface', 'Ver interfaz de la tienda'), href: l('demos/jals-store/en/', 'demos/jals-store/es/'), sitePath: true }],
+  heroShots: [{ image: storefront, kind: 'wide', alt: storefrontAlt }, { image: activity, kind: 'phone', alt: activityAlt }],
   overview: {
     title: l('One business, two interfaces', 'Un negocio, dos interfaces'),
     paragraphs: {
@@ -76,9 +78,10 @@ export const jals: WorkCase = {
     facts: [], metrics: [],
   },
   gallery: {
-    title:l('Inside the staff workspace','El panel por dentro'),
+    title:l('The storefront and staff workspace','La tienda y el panel por dentro'),
     lead:l('These views reconstruct the implemented interface using sample records. No customer information or live business figures are shown.', 'Estas vistas recrean la interfaz implementada con datos de muestra. No contienen información de clientes ni cifras reales del negocio.'),
     shots:[
+      { image:storefront, kind:'wide', alt:storefrontAlt, caption:l('Public storefront · homepage and categories with a fictional stationery collection.', 'Tienda pública · portada y categorías con una colección ficticia de papelería.') },
       { image:inbox, kind:'wide', alt:inboxAlt, caption:l('Customer support · the inbox and selected inquiry side by side.', 'Atención al cliente · la bandeja y el detalle de la consulta, lado a lado.') },
       { image:admin, kind:'wide', alt:adminAlt, caption:l('Administration · the team’s tools in one place.', 'Administración · herramientas del equipo reunidas en una sola vista.') },
       { image:library, kind:'wide', alt:libraryAlt, caption:l('Library · search internal documents and check their review status.', 'Biblioteca · búsqueda de documentos internos y consulta de su estado de revisión.') },

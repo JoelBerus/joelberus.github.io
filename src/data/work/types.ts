@@ -57,7 +57,7 @@ export interface WorkTheme {
 
 export interface WorkLink {
   label: Localized<string>;
-  href: string;
+  href: string | Localized<string>;
   /** Opens in a new tab. */
   external?: boolean;
   /** Path inside this site that is not localized (e.g. a static landing). */
