@@ -30,14 +30,7 @@ const style = [
 ---
 
 <article class="work-card" style={style}>
-  {work.slug === 'jals' ? (
-    <div class="work-card__media jals-cover" aria-hidden="true">
-      <img src={work.heroShots[0]!.image.src} alt="" width="800" height="650" loading="lazy" />
-      <span class="jals-serial">JB / 02</span>
-      <span class="jals-name">JALS<span>.</span></span>
-      <span class="jals-caption">{locale === 'es' ? 'Estudio de una decisión' : 'Anatomy of a decision'}</span>
-    </div>
-  ) : (<div class:list={['work-card__media', `work-card__media--${layout}`]}>
+  <div class:list={['work-card__media', `work-card__media--${layout}`]}>
     <p class="work-card__logo">
       <img
         src={logo.image.src}
@@ -64,7 +57,7 @@ const style = [
         />
       ))
     }
-  </div>)}
+  </div>
 
   <div class="work-card__body">
     <p class="work-card__eyebrow mono-label">
@@ -92,14 +85,6 @@ const style = [
 </article>
 
 <style>
-  .jals-cover { isolation: isolate; background: #10372f; }
-  .jals-cover img { position: absolute; height: 100%; width: 100%; object-fit: cover; object-position: center; }
-  .jals-serial,.jals-caption,.jals-name { position: absolute; color: #f5f3df; }
-  .jals-serial,.jals-caption { font: 600 .63rem/1.2 var(--font-mono); letter-spacing: .06em; background: #10372f; padding: .33em .5em; }
-  .jals-serial { left: 5%; top: 6%; }
-  .jals-caption { bottom: 6%; right: 5%; }
-  .jals-name { bottom: 13%; left: 5%; font: normal clamp(2.5rem,5vw,4.25rem)/.9 Georgia,serif; letter-spacing: -.07em; text-shadow: 0 1px 8px #0c2c25; }
-  .jals-name span { color: #e9bc6e; }
   .work-card {
     position: relative;
     display: flex;
