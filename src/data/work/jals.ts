@@ -1,18 +1,8 @@
 import mark from '../../assets/work/jals/mark.svg';
-import architecture from '../../assets/work/jals/architecture.png';
-import review from '../../assets/work/jals/human-review.png';
-import { AI_TAG, type WorkCase } from './types';
+import plate from '../../assets/work/jals/decision-plate.svg';
+import { type WorkCase } from './types';
 
 const l = (en: string, es: string) => ({ en, es });
-const architectureAlt = l(
-  'Illustrative architecture: web and team interfaces, a policy and service layer, and PostgreSQL.',
-  'Esquema ilustrativo: interfaces web y de equipo, capa de servicios y permisos, y PostgreSQL.',
-);
-const reviewAlt = l(
-  'Illustrative review flow: draft, human review, and activity log.',
-  'Flujo ilustrativo: borrador, revisión humana y registro de actividad.',
-);
-
 export const jals: WorkCase = {
   slug: 'jals',
   name: 'JALS',
@@ -38,83 +28,50 @@ export const jals: WorkCase = {
     displayWeight: 700,
   },
   logo: { image: mark, width: 96, height: 96, text: 'JALS' },
-  cardEyebrow: l('Client project · Full-stack engineering', 'Proyecto para cliente · Ingeniería full-stack'),
+  cardEyebrow: l('Client work · Platform engineering', 'Proyecto para cliente · Ingeniería de plataforma'),
   cardSummary: l(
-    'A web platform with a responsive team workspace, a Rust backend, and AI tools that distinguish reading data from proposing a change.',
-    'Una plataforma web con un panel adaptable para el equipo, un backend en Rust y herramientas de IA que distinguen entre consultar datos y proponer un cambio.',
+    'Where should an assistant stop? A look inside the team workspace I helped build, from a specialist’s draft to a decision a person can stand behind.',
+    '¿Hasta dónde debe llegar un asistente? Así diseñé el paso entre el borrador de un especialista y la decisión de la persona que lo revisa.',
   ),
-  cardTags: ['Rust', 'PostgreSQL', 'React', 'Astro', 'TypeScript', AI_TAG],
+  cardTags: ['React', 'Rust / Axum', 'PostgreSQL', 'MCP'],
   metaDescription: l(
-    'JALS engineering case study: product architecture, a responsive team workspace, Rust and PostgreSQL, and permissioned AI assistance.',
-    'Caso de ingeniería de JALS: arquitectura de producto, panel adaptable para el equipo, Rust y PostgreSQL, y asistencia de IA con permisos.',
+    'Inside the JALS team workspace: Joel Bermúdez on designing human review, scoped tools and access rules across React and Rust.',
+    'Dentro del panel de JALS: cómo Joel Bermúdez trabajó la revisión humana, las herramientas de alcance limitado y los permisos con React y Rust.',
   ),
-  pitch: l(
-    'A web platform that brings the team’s work together without giving the assistant the keys to the system.',
-    'Una plataforma web que reúne el trabajo del equipo sin darle al asistente las llaves del sistema.',
-  ),
+  pitch: l('The agent proposes. The team decides.', 'El agente propone. El equipo decide.'),
   meta: [
-    { label: l('Role', 'Rol'), value: l('Full-stack engineering, product architecture and implementation coordination.', 'Ingeniería full-stack, arquitectura de producto y coordinación de la implementación.') },
-    { label: l('Scope', 'Alcance'), value: l('Public web layer, team workspace, backend services and internal AI tools.', 'Capa web pública, panel del equipo, servicios de backend y herramientas internas de IA.') },
-    { label: l('Stage', 'Etapa'), value: l('Web platform delivered in stages; agent capabilities continue through review and validation.', 'Plataforma web entregada por etapas; las capacidades de agentes siguen en revisión y validación.') },
+    { label: l('My role', 'Mi rol'), value: l('Full-stack engineering and product architecture', 'Ingeniería full-stack y arquitectura de producto') },
+    { label: l('Surface', 'Interfaz'), value: l('Web and team workspace', 'Web y panel del equipo') },
+    { label: l('Delivery', 'Entrega'), value: l('Staged pilot', 'Piloto por etapas') },
   ],
   links: [],
-  heroShots: [{ image: architecture, kind: 'wide', alt: architectureAlt }],
+  heroShots: [{ image: plate, kind: 'wide', alt: l('Engraved paths meet at a single review point.', 'Trazos grabados se encuentran en un punto de revisión.') }],
   overview: {
-    title: l('One workspace, distinct responsibilities', 'Un espacio de trabajo, responsabilidades distintas'),
+    title: l('Two ways in. One set of rules.', 'Dos formas de trabajar. Los mismos permisos.'),
     paragraphs: {
       en: [
-        'JALS is a client project built around two different experiences: a public web layer and a responsive workspace for the people running the business. My role covered technical design, full-stack implementation and coordination of changes across those surfaces.',
-        'The team workspace is still a first-class interface. AI assistance is an optional way to find authorized information or prepare a task; it does not replace the screen the team already knows or the person responsible for the final decision.',
+        'The JALS team can work in a web panel or ask a specialist for help. That raised a design question: if a person cannot make a change in the panel, should an assistant be able to make it for them?',
+        'I worked on the React workspace and its boundary with the Rust services. We kept the panel as a first-class tool and gave the assistants a narrower job: retrieve information within scope, or prepare a draft for someone to review.',
       ],
       es: [
-        'JALS es un proyecto para un cliente con dos experiencias distintas: una capa web pública y un panel adaptable para quienes administran el negocio. Mi rol abarcó diseño técnico, implementación full-stack y coordinación de cambios entre estas superficies.',
-        'El panel sigue siendo una interfaz principal. La asistencia de IA es una vía opcional para consultar información autorizada o preparar una tarea; no reemplaza la pantalla que el equipo ya conoce ni a la persona responsable de la decisión final.',
+        'El equipo de JALS puede trabajar desde el panel web o pedir ayuda a un especialista. Eso planteó una pregunta: si alguien no tiene permiso para hacer un cambio en el panel, ¿debería poder hacerlo a través de un asistente?',
+        'Trabajé en el panel React y en su integración con los servicios en Rust. Mantuvimos el panel como herramienta principal y acotamos el trabajo de los asistentes: consultar información permitida o preparar un borrador para que alguien lo revise.',
       ],
     },
-    points: [
-      { title: l('Team workspace', 'Panel del equipo'), body: l('Responsive administrative views keep operational records and pending tasks in one place.', 'Las vistas administrativas adaptables reúnen los registros operativos y las tareas pendientes.') },
-      { title: l('Confirm before acting', 'Confirmar antes de actuar'), body: l('Internal specialists can prepare supported changes for human confirmation; the backend still checks permissions.', 'Los especialistas internos pueden preparar cambios admitidos para confirmación humana; el backend sigue comprobando los permisos.') },
-      { title: l('Designed to evolve', 'Diseñado para evolucionar'), body: l('Toke is a proposed proactive coordinator for the specialists. It is a design direction, not a completed production capability.', 'Toke es una propuesta de coordinación proactiva de los especialistas. Es una línea de diseño, no una capacidad terminada en producción.') },
-    ],
+    points: [],
   },
   engineering: {
-    title: l('The model does not decide permissions', 'El modelo no decide los permisos'),
-    lead: l(
-      'Public and internal interfaces share a service foundation but retain different access rules. The backend, not the model, is responsible for authorization and allowed changes.',
-      'Las interfaces públicas e internas comparten una base de servicios, pero conservan distintas reglas de acceso. El backend, no el modelo, decide qué se autoriza y qué se puede cambiar.',
-    ),
+    title: l('What sits behind the panel', 'Qué hay detrás del panel'),
+    lead: l('Each layer answers a different question. The model is never the authority on access.', 'Cada capa responde a una pregunta distinta. El modelo no decide quién tiene acceso.'),
     layers: [
-      { label: l('Interfaces', 'Interfaces'), nodes: [
-        { title: 'Astro + React', detail: l('Public web layer.', 'Capa web pública.') },
-        { title: 'React + Vite', detail: l('Responsive team and admin interfaces.', 'Interfaces adaptables para el equipo y administración.') },
-      ] },
-      { label: l('Services', 'Servicios'), highlight: true, nodes: [
-        { title: 'Rust + Axum', detail: l('HTTP services, business rules and role-based access.', 'Servicios HTTP, reglas de negocio y acceso según el rol.') },
-        { title: 'TypeScript + Node.js', detail: l('Agent service with scoped tools and a separate review path for changes.', 'Servicio de agentes con herramientas de alcance limitado y un flujo separado de revisión de cambios.') },
-        { title: 'MCP + OAuth', detail: l('Scoped read-only integration.', 'Integración de solo lectura con alcances definidos.') },
-      ] },
-      { label: l('Data and delivery', 'Datos y entrega'), nodes: [
-        { title: 'PostgreSQL + SQLx', detail: l('Operational records and versioned database migrations.', 'Registros operativos y migraciones versionadas de base de datos.') },
-        { title: 'Docker + GitHub Actions', detail: l('Repeatable builds, automated checks and staged releases.', 'Construcciones repetibles, comprobaciones automáticas y entregas por etapas.') },
-      ] },
+      { label: l('Interface', 'Interfaz'), nodes: [{ title: 'Astro / React / TypeScript', detail: l('Astro serves the public web. React and TypeScript power the responsive workspace where the team inspects records and reviews proposals.', 'Astro sirve la web pública. React y TypeScript dan forma al panel adaptable donde el equipo consulta registros y revisa propuestas.') }] },
+      { label: l('Permission', 'Permisos'), nodes: [{ title: 'Rust / Axum / PostgreSQL', detail: l('The API checks the actor’s role before allowing an operation. SQLx connects the service to PostgreSQL; versioned migrations keep data changes explicit.', 'La API comprueba el rol antes de permitir una operación. SQLx conecta el servicio con PostgreSQL y las migraciones versionadas dejan explícitos los cambios de esquema.') }] },
+      { label: l('Integration', 'Integración'), nodes: [{ title: 'Node.js / MCP / OAuth', detail: l('Specialists use a limited set of tools. Read-only MCP access is scoped separately: permission to retrieve a record does not grant permission to change it.', 'Los especialistas tienen un conjunto limitado de herramientas. El acceso de solo lectura por MCP tiene alcances propios: poder consultar un registro no da permiso para modificarlo.') }] },
+      { label: l('Delivery', 'Entrega'), nodes: [{ title: 'Docker / GitHub Actions', detail: l('Repeatable builds and automated checks test the software. Evaluating a real model is a separate gate, not a result inferred from a green build.', 'Las compilaciones reproducibles y las pruebas automáticas verifican el software. Evaluar un modelo real es un control aparte: no basta con que pase la compilación.') }] },
     ],
     metrics: [],
-    facts: [
-      { title: l('Read access is still access', 'Solo lectura también es acceso'), body: l('MCP reads use explicit scopes. The integrations and human actions are reviewed separately from model response quality.', 'Las lecturas por MCP usan alcances explícitos. Las integraciones y las acciones humanas se revisan por separado de la calidad de las respuestas del modelo.') },
-      { title: l('Know what was verified', 'Distinguir lo verificado'), body: l('A passing build is evidence about the code; it does not establish that a model is ready for customer-facing use. Automated checks and real-model evaluation are separate.', 'Una compilación exitosa aporta evidencia sobre el código, no demuestra que el modelo esté listo para atender al público. Las pruebas automáticas y la evaluación con modelo real son distintas.') },
-    ],
+    facts: [],
   },
-  gallery: {
-    title: l('Architecture and review diagrams', 'Esquemas de arquitectura y revisión'),
-    lead: l('Illustrations for this case study, not live product screens or customer records.', 'Ilustraciones para este caso de estudio, no pantallas reales ni registros de clientes.'),
-    shots: [
-      { image: architecture, kind: 'wide', alt: architectureAlt, caption: l('Interfaces, service boundaries and storage.', 'Interfaces, límites entre servicios y almacenamiento.') },
-      { image: review, kind: 'wide', alt: reviewAlt, caption: l('Draft, review and activity trail. Illustrative flow.', 'Borrador, revisión y registro de actividad. Flujo ilustrativo.') },
-    ],
-  },
-  stack: [
-    { label: l('Web and admin', 'Web y administración'), items: ['Astro', 'React', 'Vite', 'TypeScript', 'Tailwind CSS'] },
-    { label: l('Services and data', 'Servicios y datos'), items: ['Rust', 'Axum', 'Tokio', 'SQLx', 'PostgreSQL', 'Node.js'] },
-    { label: l('Integration and delivery', 'Integración y entrega'), items: ['MCP', 'OAuth', 'Docker', 'GitHub Actions', 'Vitest'] },
-  ],
+  gallery: { title: l('Decision study', 'Estudio de una decisión'), lead: l('Editorial illustration', 'Ilustración editorial'), shots: [] },
+  stack: [],
 };
