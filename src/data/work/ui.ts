@@ -3,8 +3,8 @@ import type { Localized } from './types';
 /** Shared labels of the work section and the case pages. */
 export const workUi = {
   sectionLead: {
-    en: 'Two products I designed and built end to end: a SaaS for small food businesses and a private assistant for a family home.',
-    es: 'Dos productos que diseñé y construí de principio a fin: un SaaS para pequeños negocios de comida y un asistente privado para la casa de una familia.',
+    en: 'A selection of products and client projects, from business operations to a private home assistant.',
+    es: 'Una selección de productos propios y proyectos para clientes, desde operaciones de negocio hasta un asistente privado para el hogar.',
   },
   viewCase: { en: 'Read the case', es: 'Ver el caso' },
   back: { en: 'Selected work', es: 'Trabajo seleccionado' },
