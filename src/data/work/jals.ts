@@ -1,30 +1,27 @@
-import storefront from '../../assets/work/jals/storefront-desktop.webp';
-import mark from '../../assets/work/jals/mark.svg';
-import inbox from '../../assets/work/jals/inbox-desktop.webp';
-import admin from '../../assets/work/jals/admin-desktop.webp';
-import activity from '../../assets/work/jals/activity-phone.webp';
-import library from '../../assets/work/jals/library-desktop.webp';
+import storefront from '../../assets/work/jals/storefront.webp';
+import wordmark from '../../assets/work/jals/wordmark.svg';
+import entry from '../../assets/work/jals/entry-desktop.webp';
+import teamAccess from '../../assets/work/jals/team-access-phone.webp';
+import activity from '../../assets/work/jals/team-activity-desktop.webp';
 import type { WorkCase } from './types';
 
 const l = (en: string, es: string) => ({ en, es });
-const storefrontAlt = l('Public storefront preview with a split hero and stationery categories, using fictional products.', 'Vista de la tienda pública con portada dividida y categorías de papelería, con productos ficticios.');
-const inboxAlt = l('Team inbox with a conversation list and a sample support inquiry.', 'Bandeja de atención con lista de conversaciones y una consulta de soporte de muestra.');
-const adminAlt = l('Desktop view of the JALS administration panel with tools for the team.', 'Vista de escritorio del panel de administración de JALS con herramientas del equipo.');
-const activityAlt = l('Mobile activity log: a filter and entries grouped by day, with sample records.', 'Actividad en móvil: un filtro y entradas agrupadas por día, con registros de muestra.');
-const libraryAlt = l('Team library with a title search, review states and sample internal documents.', 'Biblioteca del equipo con búsqueda por título, estados de revisión y documentos internos de muestra.');
+const storefrontAlt = l('Original JALS website interface, shown from a project capture.', 'Interfaz original de la web JALS, mostrada en una captura del proyecto.');
+const accessAlt = l('The team’s sign-in screen on mobile, with device authentication.', 'Pantalla de acceso del equipo desde el móvil con autenticación del dispositivo.');
+const activityAlt = l('The activity screen in the admin panel, in its empty state.', 'Pantalla de actividad del panel de administración en su estado vacío.');
 
 export const jals: WorkCase = {
   slug: 'jals',
   name: 'JALS',
   listedIn: 'work',
   theme: {
-    heroBg: '#312247', heroText: '#FBF8FF', heroMuted: '#E3D9EB', heroLine: 'rgb(248 240 255 / .25)',
-    heroButtonBg: '#E8DEF4', heroButtonBgHover: '#FCF8FF', heroButtonText: '#312247',
+    heroBg: '#FBF4E4', heroText: '#3A2A1E', heroMuted: '#6B5646', heroLine: 'rgb(58 42 30 / .20)',
+    heroButtonBg: '#4B2E83', heroButtonBgHover: '#38206A', heroButtonText: '#FFFFFF',
     accent: '#D5C0EA', accentHover: '#F4EAFD', accentInk: '#312247', mark: '#C6A8E7',
-    cardBg: '#312247', cardText: '#FBF8FF', bandBg: '#312247', bandText: '#FBF8FF',
+    cardBg: '#FBF4E4', cardText: '#3A2A1E', bandBg: '#312247', bandText: '#FBF8FF',
     bandMuted: '#E3D9EB', displayFont: 'var(--font-sans)', displayWeight: 700,
   },
-  logo: { image: mark, width: 96, height: 96, text: 'JALS' },
+  logo: { image: wordmark, width: 240, height: 152 },
   cardEyebrow: l('Client work · Retail operations', 'Proyecto para cliente · Gestión comercial'),
   cardSummary: l(
     'A web platform for a retailer in Guayaquil: a public storefront and a staff workspace for inventory, orders, deliveries and customer support.',
@@ -32,30 +29,29 @@ export const jals: WorkCase = {
   ),
   cardTags: ['Astro', 'React', 'TypeScript', 'Rust', 'PostgreSQL'],
   metaDescription: l('JALS case study: the product, staff workspace and software architecture behind a retail web platform built for a business in Guayaquil.', 'Caso JALS: producto, panel del equipo y arquitectura de una plataforma web de gestión comercial desarrollada para un negocio de Guayaquil.'),
-  pitch: l('An online store and staff workspace for a retailer in Guayaquil.', 'Tienda en línea y panel de gestión para un comercio de Guayaquil.'),
+  pitch: l('From a WhatsApp catalog to a web storefront and a workspace for the team.', 'De un catálogo por WhatsApp a una tienda web y un panel para el equipo.'),
   meta: [
     { label: l('Role', 'Rol'), value: l('Full-stack development and product architecture.', 'Desarrollo full-stack y arquitectura de producto.') },
     { label: l('Status', 'Estado'), value: l('Completed project.', 'Proyecto terminado.') },
     { label: l('For', 'Para'), value: l('A retail business in Guayaquil, Ecuador.', 'Un comercio de Guayaquil, Ecuador.') },
   ],
-  links: [{ label: l('View the storefront interface', 'Ver interfaz de la tienda'), href: l('demos/jals-store/en/', 'demos/jals-store/es/'), sitePath: true }],
-  heroShots: [{ image: storefront, kind: 'wide', alt: storefrontAlt }, { image: activity, kind: 'phone', alt: activityAlt }],
+  links: [{ label: l('View interface', 'Ver interfaz'), href: l('work/jals/interface/', 'es/work/jals/interface/'), sitePath: true }],
+  heroShots: [{ image: storefront, kind: 'wide', alt: storefrontAlt }, { image: teamAccess, kind: 'phone', alt: accessAlt }],
   overview: {
-    title: l('One business, two interfaces', 'Un negocio, dos interfaces'),
+    title: l('What WhatsApp left out', 'Lo que no resolvía WhatsApp'),
     paragraphs: {
       en: [
-        'Customers see the web store. Staff see a different view of the same business: inventory, incoming orders, delivery status and conversations that need a reply.',
-        'I worked on both interfaces and their connection to the backend. The public site stays separate from the team’s installable web app, where each person sees the tools their role allows.',
+        'JALS is a retailer in Guayaquil. Its team shared a catalog and handled sales on WhatsApp. The messages worked for talking to customers, but the team needed a separate place to see what was in stock, which orders were open and who was following up.',
+        'I worked on the public storefront, the staff workspace and the API that connects them. Customers have a website to browse; the team has a shared view of inventory, orders, deliveries and support conversations.',
       ],
       es: [
-        'El cliente ve la tienda. Del otro lado, el equipo consulta existencias, revisa pedidos, sigue entregas y retoma conversaciones que necesitan respuesta.',
-        'Trabajé en las dos interfaces y en su conexión con el backend. La web pública está separada de la aplicación instalable del equipo, donde cada persona ve las herramientas que le corresponden por su rol.',
+        'JALS es un comercio de Guayaquil. El equipo compartía el catálogo y atendía las ventas por WhatsApp. El chat servía para conversar con el cliente, pero hacía falta otro lugar para consultar existencias, ver qué pedidos seguían abiertos y saber quién les daba seguimiento.',
+        'Trabajé en la tienda web, el panel del equipo y la API que los conecta. El cliente tiene un sitio para consultar el catálogo; el equipo, una vista compartida de inventario, pedidos, entregas y conversaciones.',
       ],
     },
     points: [
-      { title: l('Daily operations','Operación diaria'), body: l('The daily view brings together pending work, inventory and delivery follow-up.', 'La vista del día reúne pendientes, existencias y seguimiento de entregas.') },
-      { title: l('Customer support','Atención al cliente'), body: l('The team handles chats in a shared inbox and maintains an approved library of reference material.', 'El equipo atiende chats desde una bandeja compartida y mantiene una biblioteca de fuentes aprobadas para las consultas.') },
-      { title: l('Administration','Administración'), body: l('Staff access, role permissions and a searchable activity log have their own views.', 'Los accesos del equipo, los permisos por rol y el historial de actividad tienen vistas propias.') },
+      { title: l('Public storefront','Tienda pública'), body: l('A web interface for the catalog, separate from the team’s private tools.', 'Una interfaz web para el catálogo, separada de las herramientas privadas del equipo.') },
+      { title: l('Staff workspace','Panel del equipo'), body: l('Staff can follow daily activity and customer inquiries from desktop or mobile, with role-based access.', 'Permite consultar la actividad diaria y dar seguimiento a las consultas desde escritorio o móvil, con acceso según el rol.') },
     ],
   },
   engineering: {
@@ -75,22 +71,25 @@ export const jals: WorkCase = {
         { title:'Docker + GitHub Actions',detail:l('Containerized services and automated checks for changes to the platform.', 'Servicios en contenedores y pruebas automáticas para los cambios de la plataforma.') },
       ]},
     ],
-    facts: [], metrics: [],
+    facts: [
+      { title:l('When a bot cannot answer','Cuando el bot no tiene respuesta'), body:l('The support bot consults approved reference material. When it cannot support an answer, the team can pick up the conversation instead.', 'El bot de atención consulta fuentes aprobadas. Si no encuentra respaldo para una respuesta, el equipo puede retomar la conversación.') },
+      { title:l('How AI tools read data','Cómo consulta datos una herramienta de IA'), body:l('An MCP server exposes read-only tools with OAuth scopes. An authorized assistant can look up information without gaining permission to edit it.', 'Un servidor MCP expone herramientas de solo lectura con permisos OAuth. Así, un asistente autorizado puede consultar información sin adquirir permiso para modificarla.') },
+    ], metrics: [],
   },
   gallery: {
-    title:l('The storefront and staff workspace','La tienda y el panel por dentro'),
-    lead:l('These views reconstruct the implemented interface using sample records. No customer information or live business figures are shown.', 'Estas vistas recrean la interfaz implementada con datos de muestra. No contienen información de clientes ni cifras reales del negocio.'),
+    title:l('The product, on screen','El producto en pantalla'),
+    lead:l('Original project captures. The public web is shown as a static view, without a purchase path. The staff screens contain no customer records.', 'Capturas originales del proyecto. La web pública se muestra como una vista estática, sin opción de compra. Las pantallas del panel no contienen registros de clientes.'),
     shots:[
-      { image:storefront, kind:'wide', alt:storefrontAlt, caption:l('Public storefront · homepage and categories with a fictional stationery collection.', 'Tienda pública · portada y categorías con una colección ficticia de papelería.') },
-      { image:inbox, kind:'wide', alt:inboxAlt, caption:l('Customer support · the inbox and selected inquiry side by side.', 'Atención al cliente · la bandeja y el detalle de la consulta, lado a lado.') },
-      { image:admin, kind:'wide', alt:adminAlt, caption:l('Administration · the team’s tools in one place.', 'Administración · herramientas del equipo reunidas en una sola vista.') },
-      { image:library, kind:'wide', alt:libraryAlt, caption:l('Library · search internal documents and check their review status.', 'Biblioteca · búsqueda de documentos internos y consulta de su estado de revisión.') },
-      { image:activity, kind:'phone', alt:activityAlt, caption:l('Activity on mobile · review changes by day and filter the record.', 'Actividad desde el móvil · cambios agrupados por día y filtro del historial.') },
+      { image:storefront, kind:'wide', alt:storefrontAlt, caption:l('Public homepage · the original “Somos de Guayaquil” section. Commercial copy and actions are masked.', 'Portada original · sección «Somos de Guayaquil». El texto comercial y las acciones de compra están ocultos.') },
+      { image:entry, kind:'wide', alt:l('Original public entry screen with its age check.', 'Pantalla pública original de entrada con control de edad.'), caption:l('Website entry · the age check as it appears before entering the catalog.', 'Entrada al sitio · el control de edad antes de acceder al catálogo.') },
+      { image:activity, kind:'wide', alt:activityAlt, caption:l('Staff workspace · activity history before any events have been recorded.', 'Panel del equipo · historial de actividad cuando aún no hay eventos registrados.') },
+      { image:teamAccess, kind:'phone', alt:accessAlt, caption:l('Team access · sign-in with the device’s passkey on mobile.', 'Acceso del equipo · inicio de sesión en el móvil con la llave del dispositivo.') },
     ],
   },
   stack: [
     { label:l('Web and staff app','Web y panel'),items:['Astro','React','Vite','TypeScript','PWA'] },
     { label:l('API and data','API y datos'),items:['Rust','Axum','OpenAPI','SQLx','PostgreSQL'] },
+    { label:l('Assistance and integration','Asistencia e integración'),items:['Node.js','MCP','OAuth'] },
     { label:l('Delivery','Entrega'),items:['Docker','GitHub Actions','Vitest'] },
   ],
 };
