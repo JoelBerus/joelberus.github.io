@@ -1,77 +1,93 @@
 import mark from '../../assets/work/jals/mark.svg';
-import plate from '../../assets/work/jals/decision-plate.svg';
-import { type WorkCase } from './types';
+import inbox from '../../assets/work/jals/inbox-desktop.webp';
+import admin from '../../assets/work/jals/admin-desktop.webp';
+import activity from '../../assets/work/jals/activity-phone.webp';
+import library from '../../assets/work/jals/library-desktop.webp';
+import type { WorkCase } from './types';
 
 const l = (en: string, es: string) => ({ en, es });
+const inboxAlt = l('Team inbox with a conversation list and a sample support inquiry.', 'Bandeja de atención con lista de conversaciones y una consulta de soporte de muestra.');
+const adminAlt = l('Desktop view of the JALS administration panel with tools for the team.', 'Vista de escritorio del panel de administración de JALS con herramientas del equipo.');
+const activityAlt = l('Mobile activity log: a filter and entries grouped by day, with sample records.', 'Actividad en móvil: un filtro y entradas agrupadas por día, con registros de muestra.');
+const libraryAlt = l('Team library with a title search, review states and sample internal documents.', 'Biblioteca del equipo con búsqueda por título, estados de revisión y documentos internos de muestra.');
+
 export const jals: WorkCase = {
   slug: 'jals',
   name: 'JALS',
   listedIn: 'work',
   theme: {
-    heroBg: '#163C37',
-    heroText: '#F3FFF9',
-    heroMuted: '#C8E4D8',
-    heroLine: 'rgb(243 255 249 / 0.25)',
-    heroButtonBg: '#D4F5E5',
-    heroButtonBgHover: '#F3FFF9',
-    heroButtonText: '#163C37',
-    accent: '#A9E2C9',
-    accentHover: '#E0FAED',
-    accentInk: '#163C37',
-    mark: '#84CAA9',
-    cardBg: '#163C37',
-    cardText: '#F3FFF9',
-    bandBg: '#163C37',
-    bandText: '#F3FFF9',
-    bandMuted: '#C8E4D8',
-    displayFont: 'var(--font-sans)',
-    displayWeight: 700,
+    heroBg: '#312247', heroText: '#FBF8FF', heroMuted: '#E3D9EB', heroLine: 'rgb(248 240 255 / .25)',
+    heroButtonBg: '#E8DEF4', heroButtonBgHover: '#FCF8FF', heroButtonText: '#312247',
+    accent: '#D5C0EA', accentHover: '#F4EAFD', accentInk: '#312247', mark: '#C6A8E7',
+    cardBg: '#312247', cardText: '#FBF8FF', bandBg: '#312247', bandText: '#FBF8FF',
+    bandMuted: '#E3D9EB', displayFont: 'var(--font-sans)', displayWeight: 700,
   },
   logo: { image: mark, width: 96, height: 96, text: 'JALS' },
-  cardEyebrow: l('Client work · Platform engineering', 'Proyecto para cliente · Ingeniería de plataforma'),
+  cardEyebrow: l('Client work · Retail operations', 'Proyecto para cliente · Gestión comercial'),
   cardSummary: l(
-    'Where should an assistant stop? A look inside the team workspace I helped build, from a specialist’s draft to a decision a person can stand behind.',
-    '¿Hasta dónde debe llegar un asistente? Así diseñé el paso entre el borrador de un especialista y la decisión de la persona que lo revisa.',
+    'A web platform for a retailer in Guayaquil: a public storefront and a staff workspace for inventory, orders, deliveries and customer support.',
+    'Plataforma web para un comercio de Guayaquil: una tienda en línea y un panel para gestionar inventario, pedidos, entregas y atención al cliente.',
   ),
-  cardTags: ['React', 'Rust / Axum', 'PostgreSQL', 'MCP'],
-  metaDescription: l(
-    'Inside the JALS team workspace: Joel Bermúdez on designing human review, scoped tools and access rules across React and Rust.',
-    'Dentro del panel de JALS: cómo Joel Bermúdez trabajó la revisión humana, las herramientas de alcance limitado y los permisos con React y Rust.',
-  ),
-  pitch: l('The agent proposes. The team decides.', 'El agente propone. El equipo decide.'),
+  cardTags: ['Astro', 'React', 'TypeScript', 'Rust', 'PostgreSQL'],
+  metaDescription: l('JALS case study: the product, staff workspace and software architecture behind a retail web platform built for a business in Guayaquil.', 'Caso JALS: producto, panel del equipo y arquitectura de una plataforma web de gestión comercial desarrollada para un negocio de Guayaquil.'),
+  pitch: l('An online store and staff workspace for a retailer in Guayaquil.', 'Tienda en línea y panel de gestión para un comercio de Guayaquil.'),
   meta: [
-    { label: l('My role', 'Mi rol'), value: l('Full-stack engineering and product architecture', 'Ingeniería full-stack y arquitectura de producto') },
-    { label: l('Surface', 'Interfaz'), value: l('Web and team workspace', 'Web y panel del equipo') },
-    { label: l('Delivery', 'Entrega'), value: l('Staged pilot', 'Piloto por etapas') },
+    { label: l('Role', 'Rol'), value: l('Full-stack development and product architecture.', 'Desarrollo full-stack y arquitectura de producto.') },
+    { label: l('Status', 'Estado'), value: l('Completed project.', 'Proyecto terminado.') },
+    { label: l('For', 'Para'), value: l('A retail business in Guayaquil, Ecuador.', 'Un comercio de Guayaquil, Ecuador.') },
   ],
   links: [],
-  heroShots: [{ image: plate, kind: 'wide', alt: l('Engraved paths meet at a single review point.', 'Trazos grabados se encuentran en un punto de revisión.') }],
+  heroShots: [{ image: inbox, kind: 'wide', alt: inboxAlt }, { image: activity, kind: 'phone', alt: activityAlt }],
   overview: {
-    title: l('Two ways in. One set of rules.', 'Dos formas de trabajar. Los mismos permisos.'),
+    title: l('One business, two interfaces', 'Un negocio, dos interfaces'),
     paragraphs: {
       en: [
-        'The JALS team can work in a web panel or ask a specialist for help. That raised a design question: if a person cannot make a change in the panel, should an assistant be able to make it for them?',
-        'I worked on the React workspace and its boundary with the Rust services. We kept the panel as a first-class tool and gave the assistants a narrower job: retrieve information within scope, or prepare a draft for someone to review.',
+        'Customers see the web store. Staff see a different view of the same business: inventory, incoming orders, delivery status and conversations that need a reply.',
+        'I worked on both interfaces and their connection to the backend. The public site stays separate from the team’s installable web app, where each person sees the tools their role allows.',
       ],
       es: [
-        'El equipo de JALS puede trabajar desde el panel web o pedir ayuda a un especialista. Eso planteó una pregunta: si alguien no tiene permiso para hacer un cambio en el panel, ¿debería poder hacerlo a través de un asistente?',
-        'Trabajé en el panel React y en su integración con los servicios en Rust. Mantuvimos el panel como herramienta principal y acotamos el trabajo de los asistentes: consultar información permitida o preparar un borrador para que alguien lo revise.',
+        'El cliente ve la tienda. Del otro lado, el equipo consulta existencias, revisa pedidos, sigue entregas y retoma conversaciones que necesitan respuesta.',
+        'Trabajé en las dos interfaces y en su conexión con el backend. La web pública está separada de la aplicación instalable del equipo, donde cada persona ve las herramientas que le corresponden por su rol.',
       ],
     },
-    points: [],
+    points: [
+      { title: l('Daily operations','Operación diaria'), body: l('The daily view brings together pending work, inventory and delivery follow-up.', 'La vista del día reúne pendientes, existencias y seguimiento de entregas.') },
+      { title: l('Customer support','Atención al cliente'), body: l('The team handles chats in a shared inbox and maintains an approved library of reference material.', 'El equipo atiende chats desde una bandeja compartida y mantiene una biblioteca de fuentes aprobadas para las consultas.') },
+      { title: l('Administration','Administración'), body: l('Staff access, role permissions and a searchable activity log have their own views.', 'Los accesos del equipo, los permisos por rol y el historial de actividad tienen vistas propias.') },
+    ],
   },
   engineering: {
-    title: l('What sits behind the panel', 'Qué hay detrás del panel'),
-    lead: l('Each layer answers a different question. The model is never the authority on access.', 'Cada capa responde a una pregunta distinta. El modelo no decide quién tiene acceso.'),
+    title: l('Two frontends and a shared API', 'Dos interfaces y una API compartida'),
+    lead: l('The store and staff app serve different people. They use a typed API client so neither frontend has to duplicate the backend’s rules.', 'La tienda y el panel están pensados para públicos distintos. Ambos consumen un cliente de API tipado, sin duplicar las reglas del backend en cada interfaz.'),
     layers: [
-      { label: l('Interface', 'Interfaz'), nodes: [{ title: 'Astro / React / TypeScript', detail: l('Astro serves the public web. React and TypeScript power the responsive workspace where the team inspects records and reviews proposals.', 'Astro sirve la web pública. React y TypeScript dan forma al panel adaptable donde el equipo consulta registros y revisa propuestas.') }] },
-      { label: l('Permission', 'Permisos'), nodes: [{ title: 'Rust / Axum / PostgreSQL', detail: l('The API checks the actor’s role before allowing an operation. SQLx connects the service to PostgreSQL; versioned migrations keep data changes explicit.', 'La API comprueba el rol antes de permitir una operación. SQLx conecta el servicio con PostgreSQL y las migraciones versionadas dejan explícitos los cambios de esquema.') }] },
-      { label: l('Integration', 'Integración'), nodes: [{ title: 'Node.js / MCP / OAuth', detail: l('Specialists use a limited set of tools. Read-only MCP access is scoped separately: permission to retrieve a record does not grant permission to change it.', 'Los especialistas tienen un conjunto limitado de herramientas. El acceso de solo lectura por MCP tiene alcances propios: poder consultar un registro no da permiso para modificarlo.') }] },
-      { label: l('Delivery', 'Entrega'), nodes: [{ title: 'Docker / GitHub Actions', detail: l('Repeatable builds and automated checks test the software. Evaluating a real model is a separate gate, not a result inferred from a green build.', 'Las compilaciones reproducibles y las pruebas automáticas verifican el software. Evaluar un modelo real es un control aparte: no basta con que pase la compilación.') }] },
+      { label:l('Interfaces','Interfaces'), nodes:[
+        { title:'Astro + React', detail:l('Server-rendered public pages with React islands for interactive elements.', 'Páginas públicas renderizadas en el servidor, con componentes de React para la interacción.') },
+        { title:'React + Vite', detail:l('The installable staff app adapts to desktop and mobile.', 'Aplicación web instalable del equipo, adaptable a escritorio y móvil.') },
+      ]},
+      { label:l('Contract and services','Contrato y servicios'), highlight:true, nodes:[
+        { title:'OpenAPI + TypeScript',detail:l('A generated client gives both web apps the same request and response types.', 'Un cliente generado da a ambas aplicaciones los mismos tipos de petición y respuesta.') },
+        { title:'Rust + Axum',detail:l('The API enforces business rules and checks permissions before accessing records.', 'La API aplica las reglas del negocio y comprueba los permisos antes de acceder a los registros.') },
+      ]},
+      { label:l('Storage and delivery','Datos y entrega'), nodes:[
+        { title:'PostgreSQL + SQLx',detail:l('Operational records and schema changes managed through versioned migrations.', 'Registros operativos y cambios de esquema mediante migraciones versionadas.') },
+        { title:'Docker + GitHub Actions',detail:l('Containerized services and automated checks for changes to the platform.', 'Servicios en contenedores y pruebas automáticas para los cambios de la plataforma.') },
+      ]},
     ],
-    metrics: [],
-    facts: [],
+    facts: [], metrics: [],
   },
-  gallery: { title: l('Decision study', 'Estudio de una decisión'), lead: l('Editorial illustration', 'Ilustración editorial'), shots: [] },
-  stack: [],
+  gallery: {
+    title:l('Inside the staff workspace','El panel por dentro'),
+    lead:l('These views reconstruct the implemented interface using sample records. No customer information or live business figures are shown.', 'Estas vistas recrean la interfaz implementada con datos de muestra. No contienen información de clientes ni cifras reales del negocio.'),
+    shots:[
+      { image:inbox, kind:'wide', alt:inboxAlt, caption:l('Customer support · the inbox and selected inquiry side by side.', 'Atención al cliente · la bandeja y el detalle de la consulta, lado a lado.') },
+      { image:admin, kind:'wide', alt:adminAlt, caption:l('Administration · the team’s tools in one place.', 'Administración · herramientas del equipo reunidas en una sola vista.') },
+      { image:library, kind:'wide', alt:libraryAlt, caption:l('Library · search internal documents and check their review status.', 'Biblioteca · búsqueda de documentos internos y consulta de su estado de revisión.') },
+      { image:activity, kind:'phone', alt:activityAlt, caption:l('Activity on mobile · review changes by day and filter the record.', 'Actividad desde el móvil · cambios agrupados por día y filtro del historial.') },
+    ],
+  },
+  stack: [
+    { label:l('Web and staff app','Web y panel'),items:['Astro','React','Vite','TypeScript','PWA'] },
+    { label:l('API and data','API y datos'),items:['Rust','Axum','OpenAPI','SQLx','PostgreSQL'] },
+    { label:l('Delivery','Entrega'),items:['Docker','GitHub Actions','Vitest'] },
+  ],
 };
