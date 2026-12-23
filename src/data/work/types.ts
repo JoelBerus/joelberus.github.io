@@ -4,7 +4,7 @@ import type { Locale } from '../../i18n';
 /** A value written once per site locale. */
 export type Localized<T> = Record<Locale, T>;
 
-export type WorkSlug = 'drupela' | 'jals' | 'asistente-hogar' | 'pocketgame';
+export type WorkSlug = 'drupela' | 'asistente-hogar' | 'pocketgame';
 
 /**
  * A chip in a card or in the stack list. Plain strings render as neutral
