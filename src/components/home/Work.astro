@@ -17,9 +17,13 @@ const tr = useTranslations(locale);
   <p slot="lead">{workUi.sectionLead[locale]}</p>
   <ul class="work-grid" role="list">
     {
-      featuredWork.map((work) => (
+      featuredWork.map((work, index) => (
         <li>
-          <WorkCard work={work} locale={locale} />
+          <WorkCard
+            work={work}
+            locale={locale}
+            wide={index === featuredWork.length - 1 && index % 2 === 0}
+          />
         </li>
       ))
     }
@@ -35,6 +39,11 @@ const tr = useTranslations(locale);
   @media (min-width: 52rem) {
     .work-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* An odd last card takes the whole row instead of leaving a gap. */
+    .work-grid > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 </style>

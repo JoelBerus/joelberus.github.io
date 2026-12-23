@@ -4,7 +4,7 @@ import type { Locale } from '../../i18n';
 /** A value written once per site locale. */
 export type Localized<T> = Record<Locale, T>;
 
-export type WorkSlug = 'drupela' | 'asistente-hogar' | 'pocketgame';
+export type WorkSlug = 'drupela' | 'jals' | 'asistente-hogar' | 'pocketgame';
 
 /**
  * A chip in a card or in the stack list. Plain strings render as neutral
@@ -85,6 +85,8 @@ export interface WorkCase {
   cardEyebrow: Localized<string>;
   cardSummary: Localized<string>;
   cardTags: WorkTag[];
+  /** The project is how a technology is being learned; the CV says so. */
+  learning?: boolean;
 
   // ---- Case page ----
   metaDescription: Localized<string>;
@@ -98,6 +100,23 @@ export interface WorkCase {
     title: Localized<string>;
     paragraphs: Localized<string[]>;
     points: { title: Localized<string>; body: Localized<string> }[];
+  };
+
+  /** Optional: what was wrong before and what the product does about it. */
+  solves?: {
+    title: Localized<string>;
+    lead: Localized<string>;
+    beforeLabel: Localized<string>;
+    nowLabel: Localized<string>;
+    rows: { before: Localized<string>; now: Localized<string> }[];
+  };
+
+  /** Optional: how a task goes through the product's AI agents, step by step. */
+  agents?: {
+    title: Localized<string>;
+    lead: Localized<string>;
+    steps: { title: Localized<string>; body: Localized<string>; shot?: Omit<WorkShot, 'caption'> }[];
+    note?: Localized<string>;
   };
 
   engineering: {

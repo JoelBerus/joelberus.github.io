@@ -59,6 +59,7 @@ export const asistenteHogar: WorkCase = {
     es: 'Un asistente privado para la casa de una familia: permisos por persona, un chat con IA que solo puede hacer lo que la persona en sesión tiene permitido, tareas, rutinas y una memoria privada cifrada. Es el proyecto con el que estoy aprendiendo Rust.',
   },
   cardTags: [AI_TAG, 'Rust', 'SQLite', 'axum', 'PWA'],
+  learning: true,
 
   metaDescription: {
     en: `Case study: ${ASSISTANT_NAME}, ${ASSISTANT_DESCRIPTOR.en}. A SQLite core with per-person permissions and an audit log, an axum HTTP API, an installable web UI and an AI chat with tool calling.`,

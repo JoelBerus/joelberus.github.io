@@ -82,7 +82,7 @@ export function buildCv(locale: Locale, siteUrl: string): CvData {
     })),
     projects: workCases.map((work) => {
       const tags = work.cardTags.map((tag) => tagLabel(tag, locale)).join(', ');
-      const isLearning = work.cardTags.includes('Rust');
+      const isLearning = work.learning === true;
       return {
         name: work.name,
         text: `${work.pitch[locale]} (${isLearning ? `${labels.learningProject[locale]}: ` : ''}${tags})`,

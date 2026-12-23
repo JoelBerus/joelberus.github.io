@@ -14,9 +14,11 @@ interface Props {
   locale: Locale;
   /** The first card may sit above the fold on large screens. */
   eager?: boolean;
+  /** Media and text side by side on large screens, for a card that fills the row. */
+  wide?: boolean;
 }
 
-const { work, locale, eager = false } = Astro.props;
+const { work, locale, eager = false, wide = false } = Astro.props;
 const { theme, logo } = work;
 const href = localizePath(workPath(work.slug), locale);
 const layout = work.heroShots.every((shot) => shot.kind === 'phone') ? 'phones' : 'desk';
@@ -29,7 +31,7 @@ const style = [
 ].join('; ');
 ---
 
-<article class="work-card" style={style}>
+<article class:list={['work-card', { 'work-card--wide': wide }]} style={style}>
   <div class:list={['work-card__media', `work-card__media--${layout}`]}>
     <p class="work-card__logo">
       <img
@@ -100,6 +102,18 @@ const style = [
   .work-card:hover,
   .work-card:focus-within {
     border-color: var(--card-mark);
+  }
+
+  @media (min-width: 52rem) {
+    .work-card--wide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-card--wide .work-card__body {
+      align-content: center;
+      justify-content: center;
+    }
   }
 
   /* ---------- Media ---------- */
