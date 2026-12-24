@@ -2,11 +2,13 @@ import shotInventory from '../../assets/work/jals/agente-inventario.webp';
 import shotInventoryPhone from '../../assets/work/jals/agente-inventario-movil.webp';
 import shotToke from '../../assets/work/jals/agente-toke.webp';
 import logo from '../../assets/work/jals/logo-jals.svg';
-import shotTodayPhone from '../../assets/work/jals/panel-hoy-movil.webp';
-import shotSales from '../../assets/work/jals/panel-ventas.webp';
+import shotPanelPhone from '../../assets/work/jals/panel-inicio-movil.webp';
+import shotPanel from '../../assets/work/jals/panel-inicio.webp';
+import shotOrders from '../../assets/work/jals/panel-pedidos.webp';
 import shotAssistant from '../../assets/work/jals/tienda-asistente.webp';
 import shotCheckout from '../../assets/work/jals/tienda-checkout.webp';
 import shotHome from '../../assets/work/jals/tienda-portada.webp';
+import shotProduct from '../../assets/work/jals/tienda-producto.webp';
 import { AI_TAG, type WorkCase } from './types';
 
 /**
@@ -69,8 +71,8 @@ export const jals: WorkCase = {
     {
       label: { en: 'Status', es: 'Estado' },
       value: {
-        en: 'The store is live at jals.store. The team agents are in a pilot.',
-        es: 'La tienda está en línea en jals.store. Los agentes del equipo están en piloto.',
+        en: 'The store is live at jals.store. The redesigned staff app and its agents are in testing.',
+        es: 'La tienda está en línea en jals.store. La app del equipo rediseñada y sus agentes están en pruebas.',
       },
     },
     {
@@ -98,11 +100,11 @@ export const jals: WorkCase = {
       },
     },
     {
-      image: shotAssistant,
+      image: shotPanelPhone,
       kind: 'phone',
       alt: {
-        en: 'The store assistant on a phone, answering how much shipping costs.',
-        es: 'El asistente de la tienda en un teléfono, respondiendo cuánto cuesta el envío.',
+        en: 'The staff app on a phone, in dark mode: money collected today, orders, average order and what needs attention.',
+        es: 'La app del equipo en un teléfono, en modo oscuro: lo cobrado hoy, los pedidos, el ticket medio y lo que hay que atender.',
       },
     },
   ],
@@ -135,8 +137,8 @@ export const jals: WorkCase = {
       {
         title: { en: 'Staff app', es: 'App del equipo' },
         body: {
-          en: 'Orders, products, stock, customers, promotions, warranties and the store’s own home page.',
-          es: 'Pedidos, productos, stock, clientes, promociones, garantías y la propia portada de la tienda.',
+          en: 'Orders, products, stock, customers and promotions, with a home screen each person arranges to suit their work.',
+          es: 'Pedidos, productos, stock, clientes y promociones, con un inicio que cada persona ordena a su medida.',
         },
       },
       {
@@ -224,45 +226,45 @@ export const jals: WorkCase = {
       {
         title: { en: 'It finds the problem', es: 'Encuentra el problema' },
         body: {
-          en: 'The owner asks how the day is going. Toke, the business agent, reads sales, orders and stock, and points to what is urgent: a flavor sold out after 17 units in two weeks.',
-          es: 'El dueño pregunta cómo va el día. Toke, el agente del negocio, lee ventas, pedidos y stock, y señala lo urgente: un sabor se agotó tras vender 17 unidades en dos semanas.',
+          en: 'The owner asks what needs attention today. Toke, the business agent, reads sales, orders and stock, and answers with a card: a flavor sold out after 17 units in two weeks. The next action is on the card.',
+          es: 'El dueño pregunta qué necesita su atención hoy. Toke, el agente del negocio, lee ventas, pedidos y stock, y responde con una tarjeta: un sabor se agotó tras vender 17 unidades en dos semanas. La siguiente acción está en la misma tarjeta.',
         },
         shot: {
           image: shotToke,
           kind: 'wide',
           alt: {
-            en: 'Chat with Toke: it reports the day’s sales, a flavor that sold out, payments to confirm and orders to ship.',
-            es: 'Chat con Toke: informa las ventas del día, un sabor agotado, los pagos por confirmar y los pedidos por despachar.',
+            en: 'Chat with Toke: a card says a flavor sold out, recommends restocking it and offers the buttons “Ver producto” and “Registrar entrada”.',
+            es: 'Chat con Toke: una tarjeta avisa que se agotó un sabor, recomienda reponerlo y ofrece los botones «Ver producto» y «Registrar entrada».',
           },
         },
       },
       {
         title: { en: 'It prepares the change', es: 'Prepara el cambio' },
         body: {
-          en: '“20 units arrived” is enough. The Inventory agent finds the product and the flavor, and leaves a card with the exact change: stock goes from 0 to 20.',
-          es: '«Llegaron 20» es suficiente. El agente Inventario ubica el producto y el sabor, y deja una tarjeta con el cambio exacto: el stock pasa de 0 a 20.',
+          en: 'That button opens the Inventory agent. “20 arrived” is enough: it finds the product and the flavor, and leaves the exact change ready, with stock going from 0 to 20.',
+          es: 'Ese botón abre el agente Inventario. «Llegaron 20» es suficiente: ubica el producto y el sabor, y deja listo el cambio exacto, con el stock de 0 a 20.',
         },
         shot: {
           image: shotInventory,
           kind: 'wide',
           alt: {
-            en: 'Chat with the Inventory agent: a card proposes adding 20 units, stock 0 to 20, with Confirm and Discard buttons.',
-            es: 'Chat con el agente Inventario: una tarjeta propone sumar 20 unidades, stock de 0 a 20, con los botones Confirmar y Descartar.',
+            en: 'Chat with the Inventory agent: a proposal adds 20 units, stock 0 to 20, with the buttons “Revisar y aprobar” and “Descartar”.',
+            es: 'Chat con el agente Inventario: una propuesta suma 20 unidades, stock de 0 a 20, con los botones «Revisar y aprobar» y «Descartar».',
           },
         },
       },
       {
-        title: { en: 'A person confirms', es: 'Una persona confirma' },
+        title: { en: 'A person approves', es: 'Una persona aprueba' },
         body: {
-          en: 'Nothing changes until someone taps Confirm, from the phone too. The engine checks that person’s permissions again and records the change. If nobody answers, the proposal expires in 24 hours.',
-          es: 'Nada cambia hasta que alguien toca Confirmar, también desde el celular. El motor vuelve a revisar los permisos de esa persona y registra el cambio. Si nadie responde, la propuesta vence en 24 horas.',
+          en: 'Nothing changes until someone approves it, from the phone too. The engine checks that person’s permissions again and records the change. If nobody answers, the proposal expires in 24 hours.',
+          es: 'Nada cambia hasta que alguien lo aprueba, también desde el celular. El motor vuelve a revisar los permisos de esa persona y registra el cambio. Si nadie responde, la propuesta vence en 24 horas.',
         },
         shot: {
           image: shotInventoryPhone,
           kind: 'phone',
           alt: {
-            en: 'The same proposal on a phone, with the Confirm and Discard buttons.',
-            es: 'La misma propuesta en un teléfono, con los botones Confirmar y Descartar.',
+            en: 'The same proposal on a phone, with the buttons to approve or discard it.',
+            es: 'La misma propuesta en un teléfono, con los botones para aprobarla o descartarla.',
           },
         },
       },
@@ -439,27 +441,51 @@ export const jals: WorkCase = {
         },
       },
       {
-        image: shotSales,
+        image: shotProduct,
         kind: 'wide',
         alt: {
-          en: 'Staff app: sales of the last seven days, average order, orders waiting for an action and a comparison with last week.',
-          es: 'App del equipo: ventas de los últimos siete días, ticket promedio, pedidos que esperan una acción y comparación con la semana pasada.',
+          en: 'Product page: large photo, price, thirteen flavors with their stock and the button to add to the cart.',
+          es: 'Ficha de producto: foto grande, precio, trece sabores con su stock y el botón para agregar al carrito.',
         },
         caption: {
-          en: 'The week’s sales next to what needs an answer now.',
-          es: 'Las ventas de la semana junto a lo que hay que atender ahora.',
+          en: 'Each flavor shows its own stock.',
+          es: 'Cada sabor muestra su propio stock.',
+        },
+      },
+      {
+        image: shotPanel,
+        kind: 'wide',
+        alt: {
+          en: 'Staff app home in dark mode: money collected today, orders, average order, dispatches, Toke, a week of sales and lists of what to attend to.',
+          es: 'Inicio de la app del equipo en modo oscuro: cobrado hoy, pedidos, ticket medio, despachos, Toke, ventas de la semana y listas de lo que hay que atender.',
+        },
+        caption: {
+          en: 'The day at a glance, in light or dark mode.',
+          es: 'El día de un vistazo, en modo claro u oscuro.',
+        },
+      },
+      {
+        image: shotOrders,
+        kind: 'wide',
+        alt: {
+          en: 'Orders list: customer, products, channel, status and total, with filters by stage and totals for the day.',
+          es: 'Lista de pedidos: cliente, productos, canal, estado y total, con filtros por etapa y los totales del día.',
+        },
+        caption: {
+          en: 'Orders from the web, WhatsApp and typed in by hand, in one list.',
+          es: 'Pedidos de la web, de WhatsApp y hechos a mano, en una sola lista.',
         },
       },
       {
         image: shotCheckout,
         kind: 'phone',
         alt: {
-          en: 'Checkout on a phone: the order total and the customer’s details, with the option to continue as a guest.',
-          es: 'Checkout en un teléfono: el total del pedido y los datos del cliente, con opción de seguir como invitado.',
+          en: 'Checkout on a phone in three steps: details, delivery and payment, with the option to continue as a guest.',
+          es: 'Checkout en un teléfono en tres pasos: datos, entrega y pago, con opción de seguir como invitado.',
         },
         caption: {
-          en: 'Checkout, with or without an account.',
-          es: 'Checkout, con cuenta o sin ella.',
+          en: 'Checkout in three steps, with or without an account.',
+          es: 'Checkout en tres pasos, con cuenta o sin ella.',
         },
       },
       {
@@ -475,15 +501,15 @@ export const jals: WorkCase = {
         },
       },
       {
-        image: shotTodayPhone,
+        image: shotPanelPhone,
         kind: 'phone',
         alt: {
-          en: 'Today view on a phone: things to attend to and how many of the day’s orders have shipped.',
-          es: 'Vista Hoy en un teléfono: cosas por atender y cuántos pedidos del día se han despachado.',
+          en: 'Staff app home on a phone: four figures of the day and how many orders have shipped.',
+          es: 'Inicio de la app del equipo en un teléfono: cuatro cifras del día y cuántos pedidos se han despachado.',
         },
         caption: {
-          en: 'The team’s day, on the phone.',
-          es: 'El día del equipo, en el celular.',
+          en: 'The same home screen, on the phone.',
+          es: 'El mismo inicio, en el celular.',
         },
       },
     ],
