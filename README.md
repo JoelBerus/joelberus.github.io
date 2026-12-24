@@ -55,7 +55,7 @@ src/
   components/work/             WorkCard, Shot and the CaseStudy page
   config/site.ts               Name, links, section order (ids, numbers, nav), CV paths
   data/                        Typed content: profile, experience, skills, projects, rust, cv
-  data/work/                   One file per case study (drupela, asistente-hogar, pocketgame) and their types
+  data/work/                   One file per case study (drupela, jals, asistente-hogar, pocketgame) and their types
   i18n/                        en.ts, es.ts and helpers (t, localizePath, ...)
   layouts/Base.astro           Head, header, footer
   pages/                       index, work/<slug> and their twins under es/, 404
@@ -94,6 +94,10 @@ the header. To move a section, change both lists and the order in `Home.astro`.
 through `src/data/projects.ts`. The "next project" link cycles through
 `workCases` in `src/data/work/index.ts`.
 
+A case may add two optional sections, `solves` (before and after) and `agents`
+(a task step by step, with captures). The JALS screenshots come from a local
+build on fictitious customers and orders, with the agents' replies scripted.
+
 The public name of the home assistant project is the `ASSISTANT_NAME` constant
 in `src/data/work/asistente-hogar.ts`. Its screenshots come from a local build
 seeded with an invented household and simulated devices.
@@ -125,10 +129,11 @@ the build scripts and the `crates/field` Rust crate) is released under the
 
 **Not covered by the MIT license, all rights reserved:** the content of the
 site, meaning its texts, images, screenshots, logos and the brand assets of
-Drupela and PocketGame, and the screenshots of Asistente Hogar. That includes everything under `src/assets/work/` and
+Drupela, JALS and PocketGame, and the screenshots of Asistente Hogar. That includes everything under `src/assets/work/` and
 `public/pocketgame/`. Do not reuse them without written permission.
 
 The bundled fonts keep their own licenses: Quicksand
-(`src/assets/work/drupela/fonts/OFL-Quicksand.txt`) and Manrope
+(`src/assets/work/drupela/fonts/OFL-Quicksand.txt`), Poppins
+(`src/assets/work/jals/fonts/OFL-Poppins.txt`) and Manrope
 (`public/pocketgame/assets/fonts/OFL.txt`) are distributed under the SIL Open
 Font License 1.1.

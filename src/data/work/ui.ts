@@ -10,6 +10,8 @@ export const workUi = {
   back: { en: 'Selected work', es: 'Trabajo seleccionado' },
   backProjects: { en: 'More projects', es: 'Más proyectos' },
   overviewLabel: { en: 'Overview', es: 'Resumen' },
+  solvesLabel: { en: 'What it solves', es: 'Qué resuelve' },
+  agentsLabel: { en: 'AI agents', es: 'Agentes de IA' },
   engineeringLabel: { en: 'Engineering', es: 'Ingeniería' },
   galleryLabel: { en: 'Screens', es: 'Pantallas' },
   stackLabel: { en: 'Stack', es: 'Stack' },

@@ -1,5 +1,6 @@
 import { asistenteHogar } from './asistente-hogar';
 import { drupela } from './drupela';
+import { jals } from './jals';
 import { pocketgame } from './pocketgame';
 import type { WorkCase, WorkSlug } from './types';
 
@@ -8,7 +9,7 @@ export { AI_TAG, pick, tagLabel, tagVariant } from './types';
 export type { Localized, WorkCase, WorkShot, WorkSlug, WorkTag, WorkTheme } from './types';
 
 /** Every case study, in the order the "next project" links cycle through them. */
-export const workCases: readonly WorkCase[] = [drupela, asistenteHogar, pocketgame];
+export const workCases: readonly WorkCase[] = [drupela, jals, asistenteHogar, pocketgame];
 
 /** Cases shown as large cards in the home "Selected work" section, in order. */
 export const featuredWork: readonly WorkCase[] = workCases.filter((item) => item.listedIn === 'work');
